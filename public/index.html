@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>武村 達也 - しゃべる名刺</title>
+  
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #ffffff;
+    }
+
+    .business-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #a0a0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 400;
+      color: #b0b0ff;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      background: rgba(160, 160, 255, 0.2);
+      border: 1px solid rgba(160, 160, 255, 0.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 14px;
+      color: #d0d0ff;
+      font-weight: 400;
+    }
+
+    .contact {
+      margin-bottom: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: #e0e0ff;
+    }
+
+    .contact-item a {
+      color: #a0a0ff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-item a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .contact-icon {
+      width: 20px;
+      margin-right: 12px;
+      opacity: 0.7;
+    }
+
+    .speech-button {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 18px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Outfit', sans-serif;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .speech-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .speech-button:active {
+      transform: translateY(0);
+    }
+
+    .speech-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status {
+      text-align: center;
+      font-size: 14px;
+      color: #b0b0ff;
+      min-height: 20px;
+    }
+
+    .status.generating {
+      color: #ffd700;
+    }
+
+    .status.playing {
+      color: #4ade80;
+    }
+
+    .status.error {
+      color: #ff6b6b;
+    }
+
+    /* レスポンシブデザイン */
+    @media (max-width: 600px) {
+      .business-card {
+        padding: 30px 24px;
+        border-radius: 20px;
+      }
+
+      .name {
+        font-size: 28px;
+      }
+
+      .title {
+        font-size: 16px;
+      }
+
+      .speech-button {
+        font-size: 16px;
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="business-card">
+    <h1 class="name">武村 達也</h1>
+    <p class="title">AI / XR / Apps デジタルクリエイター・講師</p>
+    
+    <div class="tags">
+      <span class="tag">AIアバター</span>
+      <span class="tag">メタバース花火大会</span>
+      <span class="tag">AI OCR</span>
+      <span class="tag">文字起こし</span>
+    </div>
+
+    <div class="contact">
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <a href="mailto:tatsuya.takemura@gmail.com">tatsuya.takemura@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🌐</span>
+        <a href="https://tatsuya1970.com" target="_blank" rel="noopener noreferrer">https://tatsuya1970.com</a>
+      </div>
+    </div>
+
+    <button class="speech-button" id="speechButton">
+      AIボイスで自己紹介を聞く
+    </button>
+    
+    <div class="status" id="status">待機中</div>
+  </div>
+
+  <script>
+    // 自己紹介テキスト（日本語）
+    const introductionText = `広島を拠点に活動している、AIクリエイターの武村達也です。
+AIアバター、メタバースイベント、AI OCRなど、
+技術を分かりやすく楽しく伝える仕事をしています。
+お気軽にご相談ください。`;
+
+    const speechButton = document.getElementById('speechButton');
+    const status = document.getElementById('status');
+    let audio = null;
+
+    // ステータスを更新する関数
+    function updateStatus(text, className = '') {
+      status.textContent = text;
+      status.className = 'status ' + className;
+    }
+
+    // 音声を生成して再生する関数
+    async function generateAndPlaySpeech() {
+      try {
+        // ボタンを無効化
+        speechButton.disabled = true;
+        updateStatus('音声を生成しています…', 'generating');
+
+        // 既存の音声を停止
+        if (audio) {
+          audio.pause();
+          audio = null;
+        }
+
+        // API にリクエストを送信
+        const response = await fetch('/api/speech', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ text: introductionText }),
+        });
+
+        // エラーチェック
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.error || '音声生成に失敗しました');
+        }
+
+        // 音声データを取得
+        const audioBlob = await response.blob();
+        const audioUrl = URL.createObjectURL(audioBlob);
+
+        // 音声を再生
+        audio = new Audio(audioUrl);
+        
+        audio.onplay = () => {
+          updateStatus('再生中…', 'playing');
+        };
+
+        audio.onended = () => {
+          updateStatus('再生が終わりました');
+          speechButton.disabled = false;
+          URL.revokeObjectURL(audioUrl);
+        };
+
+        audio.onerror = () => {
+          updateStatus('エラーが発生しました', 'error');
+          speechButton.disabled = false;
+          URL.revokeObjectURL(audioUrl);
+        };
+
+        await audio.play();
+      } catch (error) {
+        console.error('エラー:', error);
+        updateStatus('エラーが発生しました', 'error');
+        speechButton.disabled = false;
+      }
+    }
+
+    // ボタンクリックイベント
+    speechButton.addEventListener('click', generateAndPlaySpeech);
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+# Render デプロイ設定ファイル（オプション）
+# このファイルは Render の Web UI で設定する代わりに使用できます
+
+services:
+  - type: web
+    name: shinkansen
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false  # 手動で設定が必要
+      - key: PORT
+        value: 10000  # Render のデフォルトポート（自動設定される場合は不要）
+
